@@ -391,6 +391,9 @@ class TutorHandler(BaseHTTPRequestHandler):
         if not message:
             self._send_json(400, {"error": "Vui lòng nhập câu hỏi."})
             return
+        if len(message) > 1000:  # chặn câu quá dài khi deploy công khai (tốn token của nhóm)
+            self._send_json(400, {"error": "Câu hỏi quá dài (tối đa 1000 ký tự)."})
+            return
 
         t0 = time.perf_counter()
         with CHAT_LOCK:

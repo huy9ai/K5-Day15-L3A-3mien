@@ -1,0 +1,7 @@
+.env
+.venv
+data-btc
+data/data-btc
+traces
+eval
+cost
